@@ -24,8 +24,8 @@ env/
 *.pb
 *.pbtxt
 *.tflite
-*.keras
-backend/model/*
+# *.keras  <- allow model files for deployment
+# backend/model/*  <- allow model files for deployment
 
 # Dataset
 data/
