@@ -1,0 +1,28 @@
+# Exclude everything except what's needed for build
+*
+!backend/
+!backend/**
+!requirements.txt
+!render.yaml
+
+# Exclude large/unneeded directories
+backend/venv/
+backend/data/
+backend/training/
+backend/__pycache__/
+backend/*.pyc
+backend/*.log
+
+# Exclude frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+
+# Exclude git
+.git/
+.gitignore
+
+# Exclude OS files
+.DS_Store
+Thumbs.db
