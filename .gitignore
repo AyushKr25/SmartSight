@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# TensorFlow checkpoints and models
+*.ckpt
+*.ckpt.*
+*.h5
+*.hdf5
+*.pb
+*.pbtxt
+*.tflite
+*.keras
+backend/model/*
+
+# Dataset
+data/
+datasets/
+*.zip
+val2017/
+train2017/
+annotations/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Large files (use Git LFS instead)
+*.tar.gz
+*.tar
+*.tgz
