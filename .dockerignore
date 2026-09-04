@@ -1,28 +1,44 @@
-# Exclude everything except what's needed for build
-*
-!backend/
-!backend/**
-!requirements.txt
-!render.yaml
+# Exclude only what we don't need
+venv/
+*.pyc
+__pycache__/
+*.log
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.pytype/
+*.egg-info/
+dist/
+build/
 
-# Exclude large/unneeded directories
-backend/venv/
-backend/data/
-backend/training/
-backend/__pycache__/
-backend/*.pyc
-backend/*.log
-
-# Exclude frontend
+# Frontend
 frontend/node_modules/
 frontend/dist/
 frontend/build/
 frontend/.vite/
 
-# Exclude git
-.git/
-.gitignore
+# Data
+backend/data/
+backend/training/
+backend/model/*.h5
+backend/model/*.ckpt
+backend/model/*.tflite
 
-# Exclude OS files
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
 .DS_Store
 Thumbs.db
+
+# Git
+.git/
+.gitignore
