@@ -117,7 +117,3 @@ object-detection-app/
 ## Screenshots
 
 *To be added after deployment*
-
-## License
-
-MIT License - see LICENSE file for details.
