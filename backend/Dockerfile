@@ -18,11 +18,14 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .
 
 # Install Python dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --root-user-action=ignore -r requirements.txt
 
 # Copy application code
 COPY app/ ./app/
 COPY model/ ./model/
+
+# Suppress TensorFlow INFO/WARNING logs (CPU feature guard, TensorRT)
+ENV TF_CPP_MIN_LOG_LEVEL=2
 
 # Expose port
 EXPOSE 8000
