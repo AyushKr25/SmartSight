@@ -1,8 +1,8 @@
 # Use Python 3.11 slim as base image
 FROM python:3.11-slim
 
-# Build arg to bust cache
-ARG CACHE_BUST=1
+# Build arg to bust cache - change this to force rebuild
+ARG CACHE_BUST=2
 
 # Set working directory
 WORKDIR /app
@@ -22,10 +22,7 @@ COPY backend/requirements.txt .
 # Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Verify source files exist
-RUN ls -la backend/ && ls -la backend/model/
-
-# Copy application code
+# Copy application code - use root-relative paths
 COPY backend/app/ ./app/
 COPY backend/model/ ./model/
 
