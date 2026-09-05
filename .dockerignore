@@ -1,4 +1,4 @@
-# Exclude large/unnecessary files
+# Only exclude what we absolutely don't need
 backend/venv/
 backend/data/
 backend/training/
