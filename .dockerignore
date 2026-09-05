@@ -1,0 +1,23 @@
+# Exclude large/unnecessary files
+backend/venv/
+backend/data/
+backend/training/
+backend/model/eval_results/
+backend/model/saved_model_serving/
+backend/model/saved_model_proper_serving/
+backend/model/*.h5
+backend/model/*.ckpt
+backend/model/*.tflite
+
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+
+*.pyc
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+.git/
+.gitignore
