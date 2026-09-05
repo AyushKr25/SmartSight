@@ -1,6 +1,16 @@
-# Object Detection Web Application
+# SmartSight — Object Detection Web Application
 
-A full-stack web application for object detection using TensorFlow, FastAPI, and React.
+A full-stack web application for real-time object detection using TensorFlow, FastAPI, and React.
+
+🔗 **Live Demo**: [https://smart-sight-ai-beta.vercel.app](https://smart-sight-ai-beta.vercel.app/)
+
+## Screenshots
+
+### Upload Interface
+![Upload Interface](screenshots/upload-interface.png)
+
+### Detection Results
+![Detection Results](screenshots/detection-results.png)
 
 ## Project Overview
 
@@ -70,21 +80,23 @@ The frontend will be available at `http://localhost:5173`
 
 ## Deployment
 
-- **Backend**: Deployed on Render (Python/Docker web service)
-- **Frontend**: Deployed on Vercel (static site)
+- **Backend**: Deployed on [Render](https://render.com) (Docker) — `https://smartsight.onrender.com`
+- **Frontend**: Deployed on [Vercel](https://vercel.com) (Vite) — [https://smart-sight-ai-beta.vercel.app](https://smart-sight-ai-beta.vercel.app/)
 
 ### Backend (Render) Setup
 1. Connect GitHub repo to Render
 2. Create new Web Service from Dockerfile
-3. Set environment variable: `PORT=8000`
-4. Health check path: `/health`
+3. Root Directory: `backend`
+4. Set environment variable: `PORT=8000`
+5. Health check path: `/health`
 
 ### Frontend (Vercel) Setup
 1. Connect GitHub repo to Vercel
-2. Framework preset: Vite
-3. Build command: `npm run build`
-4. Output directory: `dist`
-5. Environment variable: `VITE_API_URL=https://your-backend.onrender.com`
+2. Root Directory: `frontend`
+3. Framework preset: Vite
+4. Build command: `npm run build`
+5. Output directory: `dist`
+6. Environment variable: `VITE_API_URL=https://smartsight.onrender.com`
 
 ### Environment Variables
 
@@ -92,12 +104,12 @@ The frontend will be available at `http://localhost:5173`
 - `PORT`: 8000 (set by Render)
 
 **Frontend (Vercel):**
-- `VITE_API_URL`: Backend URL (e.g., `https://your-backend.onrender.com`)
+- `VITE_API_URL`: Backend URL (`https://smartsight.onrender.com`)
 
 ## Project Structure
 
 ```
-object-detection-app/
+SmartSight/
 ├── backend/
 │   ├── app/              # FastAPI app code
 │   ├── model/            # exported trained model
@@ -109,11 +121,9 @@ object-detection-app/
 │   ├── src/
 │   ├── package.json
 │   └── vercel.json
+├── screenshots/          # app screenshots
 ├── .gitignore
 ├── README.md
 └── LICENSE
 ```
 
-## Screenshots
-
-*To be added after deployment*
