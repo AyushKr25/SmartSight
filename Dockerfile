@@ -1,6 +1,9 @@
 # Use Python 3.11 slim as base image
 FROM python:3.11-slim
 
+# Build arg to bust cache
+ARG CACHE_BUST=1
+
 # Set working directory
 WORKDIR /app
 
@@ -19,9 +22,12 @@ COPY backend/requirements.txt .
 # Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Verify source files exist
+RUN ls -la backend/ && ls -la backend/model/
+
 # Copy application code
-    COPY backend/app/ ./app/
-    COPY backend/model/ ./model/
+COPY backend/app/ ./app/
+COPY backend/model/ ./model/
 
 # Expose port
 EXPOSE 8000
