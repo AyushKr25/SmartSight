@@ -1,0 +1,20 @@
+# Exclude unnecessary files from Docker build context
+venv/
+data/
+training/
+model/eval_results/
+model/saved_model_serving/
+model/saved_model_proper_serving/
+model/*.h5
+model/*.ckpt
+model/*.tflite
+
+*.pyc
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+.git/
+.gitignore
+render.yaml
+test_api.py
