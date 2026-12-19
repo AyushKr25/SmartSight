@@ -1,50 +1,20 @@
-import subprocess
-import time
+"""Smoke-test a running API. Only the bundled example is sent."""
 import sys
-import os
-import requests
+from pathlib import Path
 
-# Start backend
-print("Starting backend...")
-backend_process = subprocess.Popen(
-    [sys.executable, '-m', 'app.main'],
-    cwd=os.path.join(os.path.dirname(__file__), 'backend'),
-    stdout=subprocess.PIPE,
-    stderr=subprocess.PIPE
-)
+import httpx
 
-# Wait for backend to start
-time.sleep(8)
-
-try:
-    # Test backend health
-    print("Testing backend health...")
-    r = requests.get('http://localhost:8000/health', timeout=10)
-    print(f'Backend health: {r.json()}')
-    
-    # Test detection endpoint
-    print("Testing detection endpoint...")
-    test_image = os.path.join(os.path.dirname(__file__), 'backend', 'data', 'coco', 'val2017', '000000397133.jpg')
-    if os.path.exists(test_image):
-        with open(test_image, 'rb') as f:
-            files = {'file': ('test.jpg', f, 'image/jpeg')}
-            r = requests.post('http://localhost:8000/detect', files=files, timeout=30)
-            result = r.json()
-            print(f'Detection result: {len(result["detections"])} objects detected')
-            for det in result['detections'][:3]:
-                print(f"  - {det['class_name']}: {det['confidence']:.2%}")
-    
-    # Test CORS headers
-    print("Testing CORS...")
-    r = requests.options('http://localhost:8000/detect', headers={
-        'Origin': 'http://localhost:5173',
-        'Access-Control-Request-Method': 'POST'
-    })
-    print(f'CORS headers: {dict(r.headers)}')
-    
-    print("\n✅ Backend integration test PASSED!")
-    print("Note: Frontend runs separately via 'npm run dev' and proxies to backend")
-    
-finally:
-    backend_process.terminate()
-    backend_process.wait()
+if __name__ == "__main__":
+    url = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
+    with httpx.Client(base_url=url, timeout=120) as client:
+        info = client.get("/health").raise_for_status().json()
+        assert info["model"] == "YOLOX-S" and len(info["classes"]) == 80
+        photo = Path(__file__).parent / "frontend/public/coast.webp"
+        for origin in ("https://smart-sight-ai-beta.vercel.app", "https://smart-sight-bice.vercel.app"):
+            response = client.post("/detect", headers={"Origin": origin},
+                                   files={"file": ("coast.webp", photo.read_bytes(), "image/webp")})
+            response.raise_for_status()
+            assert response.headers["access-control-allow-origin"] == origin
+            names = {d["class_name"] for d in response.json()["detections"]}
+            assert names == {"bicycle", "dog", "sports ball", "backpack"}, names
+            print(origin, sorted(names))

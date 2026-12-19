@@ -70,3 +70,11 @@ build/
 *.tar.gz
 *.tar
 *.tgz
+
+.scratch/
+.vercel/
+.netlify/
+test-results/
+playwright-report/
+frontend/public/models/
+.pytest_cache/

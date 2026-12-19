@@ -1,20 +1,37 @@
 {
-  "name": "object-detection-frontend",
+  "name": "smartsight",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prebuild": "node assets.mjs",
+    "predev": "node assets.mjs",
+    "test": "playwright test"
   },
   "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@astryxdesign/core": "0.7.29",
+    "@astryxdesign/theme-neutral": "0.7.29",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@stylexjs/stylex": "0.19.2",
+    "lucide-react": "1.94.0",
+    "onnxruntime-web": "1.22.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.2.1",
-    "vite": "^5.2.0"
+    "@astryxdesign/cli": "0.7.29",
+    "@playwright/test": "1.66.1",
+    "@stylexjs/unplugin": "0.19.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "vite": "7.3.8"
   },
   "description": "",
   "main": "index.js",
